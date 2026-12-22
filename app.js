@@ -82,10 +82,11 @@ function papel(i) {
 const esfera = v => { const d = v.clone().sub(C0); return { D: d.length(), az: Math.atan2(d.x, -d.y), el: Math.asin(d.z / d.length()) }; };
 function pon(a, b, c, d) { $('titulo').textContent = a; $('titulo').classList.toggle('msj', a.length > 24); $('nota').textContent = b; $('pista').textContent = c; $('accion').textContent = d || ''; $('accion').hidden = !d; $('mesa').hidden = true; }
 function ir(a, e, s = 1.6, m = null, z = null) { viaje = { a0: az, e0: el, a, e, t: 0, s: quieto ? .01 : s, m0: mira.clone(), m: m || mira.clone(), z0: zoom, z: z ?? zoom }; vaz = vel = 0; }
-const AR = document.createElement('a').relList?.supports?.('ar') ? 'ios' : /Android/i.test(navigator.userAgent) ? 'android' : '';
+const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), AR = IOS ? 'ios' : /Android/i.test(UA) ? 'android' : '';
+const ARSEGURO = !IOS || /CriOS\/|EdgiOS\/|FxiOS\/|GSA\/|DuckDuckGo\//.test(UA) || !!document.createElement('a').relList?.supports?.('ar');
 $('mesa').onclick = () => {
   if (!X) return; const r = X.r, a = document.createElement('a'), u = new URL(`ar/${r.id}`, location.href.split(/[?#]/)[0]).href;
-  if (AR === 'ios') { a.rel = 'ar'; a.append(document.createElement('img')); a.href = `${u}.usdz#allowsContentScaling=1`; } else a.href = `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(u + '.glb')}&mode=ar_preferred&title=${encodeURIComponent('Para ' + r.nombre)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href)};end;`;
+  if (AR === 'ios') { a.rel = 'ar'; a.append(document.createElement('img')); a.href = `${u}.usdz#allowsContentScaling=1`; if (!ARSEGURO) $('pista').textContent = 'Si no se abre, abre esta página en Safari'; } else a.href = `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(u + '.glb')}&mode=ar_preferred&title=${encodeURIComponent('Para ' + r.nombre)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href)};end;`;
   a.style.display = 'none'; document.body.append(a); a.click(); setTimeout(() => a.remove(), 1500);
 };
 const luego = (f, ms) => { const y = turno, e = est; setTimeout(() => { if (y === turno && e === est) f(); }, quieto ? Math.min(80, ms) : ms); };
