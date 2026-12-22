@@ -10,8 +10,17 @@ const giro = i => ({ 6: 0, 3: 16, 0: 30 }[i] ?? 26) * PI / 180, CUARTO = ['room'
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, sua = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 const rebote = x => { if (x >= 1) return 1; if (x <= 0) return 0; const a = .72; return x < a ? (x / a) ** 2 : 1 - .09 * Math.sin((x - a) / (1 - a) * PI); };
 
+function sinTres() {
+  const pinta = () => {
+    const i = REGALOS.findIndex(r => r.id === location.hash.slice(1).toLowerCase()), r = REGALOS[i], q = $('quien'); q.style.display = r ? 'none' : 'block'; if (!r) return;
+    document.documentElement.style.setProperty('--bg', r.fondo); document.body.style.overflow = 'auto'; const c = document.querySelector('.capa'); c.style.cssText = 'position:static;height:auto;min-height:100dvh;gap:18px;justify-content:flex-start';
+    $('arriba').style.padding = 0; $('titulo').textContent = r.saludo; $('nota').textContent = r.mensaje; $('lienzo').hidden = true;
+    const f = $('foto') || c.insertBefore(Object.assign(document.createElement('img'), { id: 'foto' }), $('abajo')); f.src = `g${i}.jpg`; f.alt = r.cosa; f.style.cssText = 'width:100%;border-radius:14px;display:block'; $('pista').textContent = `De ${FIRMA}, para ${r.nombre}. Tu letra es la ${PALABRA[i]}.`;
+  };
+  REGALOS.forEach(r => { const b = document.createElement('button'); b.textContent = r.nombre; b.onclick = () => { location.hash = r.id; }; $('lista').append(b); }); addEventListener('hashchange', pinta); pinta();
+}
 const canvas = $('lienzo'); let R;
-try { R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { $('nota').textContent = 'Este celular no puede mostrar 3D. Prueba con otro navegador.'; throw e; }
+try { R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { sinTres(); throw e; }
 const dpr = Math.min(devicePixelRatio, 2); R.setPixelRatio(dpr); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.NoToneMapping;
 const ambiente = new T.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
 const luzes = e => { e.environment = ambiente; e.environmentIntensity = .62; e.add(new T.HemisphereLight('#fff6ea', '#c9b48c', .55)); };
