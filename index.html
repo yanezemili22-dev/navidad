@@ -25,7 +25,6 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #abajo{display:grid;gap:12px}
 #pista{font-weight:600;text-align:center}
 .btn{pointer-events:auto;border:0;background:var(--ink);color:var(--btnink);font-weight:800;font-size:20px;min-height:58px;padding:12px 24px;border-radius:14px;width:100%;transition:transform .15s}
-.otro{background:none;color:var(--ink);border:2px solid var(--ink);min-height:52px;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px}.otro svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .btn:active{transform:scale(.98)}
 #son{position:fixed;top:18px;right:max(16px,calc(50% - 294px));width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:none;padding:0;display:grid;place-items:center;z-index:3}
 #son svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -45,7 +44,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </style></head><body>
 <canvas id="lienzo" tabindex="0" aria-label="Tu regalo en 3D. Arrastra para girarlo."></canvas>
 <div class="capa"><div id="arriba"><h1 id="titulo">Tu regalo</h1><p id="nota">Preparando tu caja…</p></div>
-<div id="abajo"><p id="pista"></p><button class="btn" id="accion" hidden></button><button class="btn otro" id="mesa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>Verlo en mi mesa</button></div></div>
+<div id="abajo"><p id="pista"></p><button class="btn" id="accion" hidden></button></div></div>
 <button id="son" aria-label="Música" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="o" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
 <section class="hoja" id="letras" aria-label="El árbol de las once letras"><div class="in">
 <h1>Tu letra es la <span id="letra"></span></h1>
@@ -54,5 +53,5 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 <button class="volver" id="volver">Volver a mi regalo</button></div></section>
 <section class="hoja" id="quien" aria-label="Elige tu nombre"><div class="in"><h1>¿Quién eres?</h1><p>Toca tu nombre para abrir tu regalo.</p><div class="quien" id="lista"></div></div></section>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body></html>
