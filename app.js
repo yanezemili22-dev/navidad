@@ -3,7 +3,7 @@ import { RoomEnvironment } from './lib/RoomEnvironment.js';
 import { REGALOS, FIRMA, CIERRE, PALABRA } from './regalos.js?v=3';
 import { MUEVE, PREPARA } from './mueve.js?v=3';
 import { toca, volumen, brillo, despierta, efecto } from './musica.js?v=3';
-import { Entrada } from './sobre.js?v=3';
+import { Entrada } from './sobre.js?v=4';
 
 const S = 6.75, PI = Math.PI, $ = id => document.getElementById(id), FILAS = [[0], [1], [2, 3], [4, 5, 6], [7, 8, 9, 10]];
 const ORG = [[-.5, 4], [-.5, 3], [-1, 2], [0, 2], [-1.5, 1], [-.5, 1], [.5, 1], [-2, 0], [-1, 0], [0, 0], [1, 0]].map(([a, b]) => new T.Vector3(a * S, 0, b * S));
