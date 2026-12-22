@@ -18,3 +18,12 @@ export function toca() { if (!ctx) { const A = window.AudioContext || window.web
 export function volumen(si) { if (vol) vol.gain.setTargetAtTime(si ? .8 : 0, ctx.currentTime, .08); }
 export function brillo() { if (ctx) [72, 76, 79, 84, 88].forEach((m, k) => campana(m + 12, ctx.currentTime + k * .07, .07, 1.2)); }
 document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
+export function despierta() { if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ctx = new A(); vol = ctx.createGain(); vol.gain.value = .8; vol.connect(ctx.destination); } ctx.resume(); }
+function roce(t, d, f, g) { const n = Math.floor(ctx.sampleRate * d), b = ctx.createBuffer(1, n, ctx.sampleRate), x = b.getChannelData(0); for (let k = 0; k < n; k++) x[k] = (Math.random() * 2 - 1) * Math.sin(Math.PI * k / n) ** 1.5; const s = ctx.createBufferSource(), q = ctx.createBiquadFilter(), e = ctx.createGain(); s.buffer = b; q.type = 'bandpass'; q.frequency.value = f; q.Q.value = .8; e.gain.value = g; s.connect(q).connect(e).connect(vol); s.start(t); }
+export function efecto(n) {
+  if (!ctx || ctx.state !== 'running') return; const t = ctx.currentTime + .01;
+  if (n === 'rompe') { roce(t, .09, 2600, .5); [79, 84, 91].forEach((m, k) => campana(m, t + .08 + k * .06, .08, 1.3)); }
+  if (n === 'corta') for (let k = 0; k < 6; k++) roce(t + k * .21, .15, 4200, .16);
+  if (n === 'dobla') [0, .18, .55, .75, 1.2, 1.6].forEach((d, k) => roce(t + d, .2, 1500 + k * 180, .3));
+  if (n === 'listo') [72, 76, 79, 84].forEach((m, k) => campana(m, t + k * .08, .1, 1.6));
+}
